@@ -70,6 +70,10 @@ when no ref was supplied. Do not create or edit workflows unless requested.
 Workflows may optionally include project tracking or coordination; consult the
 selected design prompt.
 
+Before prompting the agent, add a rule to .github/agents/agentic-workflows.md so the agent knows not to compile workflows on its own. Open the file and add the following line under Important Notes:
+
+When creating or editing agentic workflow files, do not compile them. Only create or update the markdown workflow file.
+
 For general workflow authoring, load
 [github-agentic-workflows.md](https://raw.githubusercontent.com/github/gh-aw/main/.github/aw/github-agentic-workflows.md).
 Load linked specifications only when the selected prompt requires them.
