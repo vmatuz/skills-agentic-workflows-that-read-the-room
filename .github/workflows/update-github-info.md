@@ -18,9 +18,12 @@ network:
     - github.com
     - github.blog
     - awesome-copilot.github.com
+
+model-routing: false
+
 engine:
-   id: copilot
-   copilot-sdk: true
+  id: copilot
+  copilot-sdk: true
 ---
 
 # Update Mona's GitHub Info website
@@ -33,13 +36,12 @@ Use these sources:
 - GitHub Changelog: https://github.blog/changelog/
 - Awesome Copilot workflows: https://awesome-copilot.github.com/workflows/
 
-Web fetch https://awesome-copilot.github.com/workflows/ before making changes.
-
 Update `site/content/github-info.md` with concise,
-practical updates for readers and include source context whenever content
-comes from one of the listed sources.
+practical updates for readers and include source context when content comes
+from the GitHub Blog or GitHub Changelog. Use web fetch to read
+https://awesome-copilot.github.com/workflows/ as an additional source.
 
-Open a pull request for Mona to review. 
-Use a pull request title that mentions Mona or GitHub Info. 
-Do not write directly to `main`;
-rely on `safe-outputs` with `create-pull-request`.
+Commit all changed files, including this agentic workflow markdown and the updated compiled `.lock.yml` file, and push the latest commits to the existing `create-mona-updater` branch.
+
+Open a pull request into `main` if one does not already exist. Use the exact title `Update Mona website updater workflow`.
+Do not write directly to `main`; rely on `safe-outputs` with `create-pull-request`.
